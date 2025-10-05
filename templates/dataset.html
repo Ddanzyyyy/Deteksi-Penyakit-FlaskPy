@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Dataset Latihan</h2>
+<p class="mb-2">Berikut data gejala dan penyakit yang digunakan untuk melatih model:</p>
+<div class="table-responsive">
+    {{ tables|safe }}
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Prediksi Penyakit</h2>
+<div class="card card-prediksi mb-4 shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            <div class="row mb-2 g-2">
+                {% for g in ['Demam','Batuk','Sakit Kepala','Pilek','Nyeri Otot','Mual','Diare','Ruam','Lemas'] %}
+                <div class="col-6 col-md-4">
+                    <label class="form-label">{{g}}</label>
+                    <select name="{{g.lower().replace(' ','_')}}" class="form-select">
+                        <option value="1">Ya</option>
+                        <option value="0">Tidak</option>
+                    </select>
+                </div>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-success mt-3 px-4">Prediksi</button>
+        </form>
+        {% if result %}
+        <div class="alert alert-info mt-4 result-alert text-center">
+            <b>Hasil Prediksi:</b> <span class="fw-bold">{{ result }}</span><br>
+            <span class="text-success">Tingkat Kepercayaan: {{ confidence|round(1) }}%</span>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
